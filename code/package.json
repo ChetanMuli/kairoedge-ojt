@@ -1,0 +1,14 @@
+{
+  "name": "kairoedge-ojt-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KairoEdge Technologies Pvt. Ltd. (Pune) - Dedicated OJT & College Internship Portal with Admin Panel (Node.js + Express + React + MySQL)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db:setup": "npm run setup --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server"
+  }
+}
