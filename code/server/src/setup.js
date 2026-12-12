@@ -311,7 +311,8 @@ async function runSetup() {
     port,
     user,
     password,
-    multipleStatements: true
+    multipleStatements: true,
+    allowPublicKeyRetrieval: true
   });
 
   try {
