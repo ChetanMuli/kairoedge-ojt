@@ -110,20 +110,30 @@ router.post("/registrations", async (req, res) => {
       return res.status(400).json({ error: "Please enter a valid email address." });
     }
 
-    // Resolve domain authoritatively
+    // Resolve domain safely (fallback by title or null FK if DB was not seeded yet)
     let resolvedDomainId = domain_id ? Number(domain_id) : null;
     let resolvedDomainTitle = String(domain_title || "").trim();
     if (resolvedDomainId) {
       const [dRows] = await pool.query("SELECT id, title FROM ojt_domains WHERE id = ?", [resolvedDomainId]);
       if (dRows.length > 0) {
+        resolvedDomainId = dRows[0].id;
         resolvedDomainTitle = dRows[0].title;
+      } else {
+        resolvedDomainId = null;
+      }
+    }
+    if (!resolvedDomainId && resolvedDomainTitle) {
+      const [byTitle] = await pool.query("SELECT id, title FROM ojt_domains WHERE title = ? LIMIT 1", [resolvedDomainTitle]);
+      if (byTitle.length > 0) {
+        resolvedDomainId = byTitle[0].id;
+        resolvedDomainTitle = byTitle[0].title;
       }
     }
     if (!resolvedDomainTitle) {
-      return res.status(400).json({ error: "Please choose a career domain." });
+      return res.status(400).json({ error: "Please choose your domain." });
     }
 
-    // Resolve fee plan authoritatively
+    // Resolve fee plan safely
     let resolvedPlanId = fee_plan_id ? Number(fee_plan_id) : null;
     let resolvedTier = String(admission_tier || "Single Admission").trim();
     let feePayable = 3000;
@@ -132,7 +142,21 @@ router.post("/registrations", async (req, res) => {
       if (fRows.length > 0) {
         resolvedTier = fRows[0].title;
         feePayable = Number(fRows[0].amount_inr);
+      } else {
+        resolvedPlanId = null;
       }
+    }
+
+    // Validate optional college/batch FKs so stale IDs never violate FK constraints
+    let resolvedCollegeId = college_id ? Number(college_id) : null;
+    if (resolvedCollegeId) {
+      const [cRows] = await pool.query("SELECT id FROM colleges WHERE id = ?", [resolvedCollegeId]);
+      if (cRows.length === 0) resolvedCollegeId = null;
+    }
+    let resolvedBatchId = batch_id ? Number(batch_id) : null;
+    if (resolvedBatchId) {
+      const [bRows] = await pool.query("SELECT id FROM ojt_batches WHERE id = ?", [resolvedBatchId]);
+      if (bRows.length === 0) resolvedBatchId = null;
     }
 
     // Ensure unique reg_code
@@ -157,7 +181,7 @@ router.post("/registrations", async (req, res) => {
         whatsapp_same ? 1 : 0,
         resolvedDomainId,
         resolvedDomainTitle,
-        college_id ? Number(college_id) : null,
+        resolvedCollegeId,
         cleanCollege,
         String(district || "Ahilyanagar").trim(),
         String(degree || "").trim(),
@@ -169,7 +193,7 @@ router.post("/registrations", async (req, res) => {
         resolvedPlanId,
         resolvedTier,
         String(group_code || "").trim() || null,
-        batch_id ? Number(batch_id) : null,
+        resolvedBatchId,
         String(preferred_start || "").trim() || null,
         String(tpo_or_mentor_name || "").trim() || null,
         String(notes || "").trim() || null,
@@ -187,7 +211,7 @@ router.post("/registrations", async (req, res) => {
       registration: created[0]
     });
   } catch (err) {
-    console.error("Registration error:", err);
+    console.error("Registration error:", err.code, err.sqlMessage || err.message);
     res.status(500).json({ error: "Could not submit registration. Please try again." });
   }
 });

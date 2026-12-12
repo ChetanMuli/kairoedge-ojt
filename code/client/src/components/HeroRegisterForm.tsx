@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import type { OjtDomain } from "../types";
 import { apiFetch } from "../lib/api";
@@ -20,12 +20,6 @@ export default function HeroRegisterForm({
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedReg, setSubmittedReg] = useState<any>(null);
-
-  useEffect(() => {
-    if (!selectedDomainId && domains.length > 0) {
-      onDomainChange(domains[0].id);
-    }
-  }, [domains, selectedDomainId, onDomainChange]);
 
   const selectedDomain = domains.find((d) => d.id === selectedDomainId);
 
@@ -78,6 +72,7 @@ export default function HeroRegisterForm({
     setFullName("");
     setEmail("");
     setMobile("");
+    onDomainChange("");
     setError("");
   }
 
@@ -202,7 +197,7 @@ export default function HeroRegisterForm({
             onChange={(e) => onDomainChange(e.target.value ? Number(e.target.value) : "")}
             required
           >
-            <option value="">Choose one career domain</option>
+            <option value="">Choose your domain</option>
             {domains.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.title}

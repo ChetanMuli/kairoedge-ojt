@@ -43,6 +43,13 @@ if (fs.existsSync(clientDist)) {
   });
 }
 
+// Ensure ojt_registrations columns accept minimal 4-field submissions even on older schemas
+pool
+  .query(
+    "ALTER TABLE ojt_registrations MODIFY COLUMN preferred_mode VARCHAR(80) NOT NULL DEFAULT 'Ahilyanagar IT Branch', MODIFY COLUMN college_name VARCHAR(220) NOT NULL DEFAULT '', MODIFY COLUMN degree VARCHAR(120) NOT NULL DEFAULT '', MODIFY COLUMN branch VARCHAR(120) NOT NULL DEFAULT '', MODIFY COLUMN academic_year VARCHAR(60) NOT NULL DEFAULT ''"
+  )
+  .catch(() => {});
+
 app.listen(PORT, () => {
   console.log(`KairoEdge OJT API running at http://127.0.0.1:${PORT}`);
 });
