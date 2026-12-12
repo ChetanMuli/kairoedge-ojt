@@ -22,7 +22,7 @@ Dedicated multi-page On-the-Job Training (OJT) & Internship portal with a minima
    ```bash
    npm run db:setup
    ```
-3. Start Backend (`http://127.0.0.1:4005`) and Frontend (`http://localhost:5174`):
+3. Start Backend (`http://127.0.0.1:5001`) and Frontend (`http://localhost:5174`):
    ```bash
    npm run dev:server
    npm run dev:client

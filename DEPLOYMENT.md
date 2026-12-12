@@ -6,7 +6,7 @@ This repository separates **Database (`database/`)** and **Application Code (`co
 
 - `database/schema.sql` — MySQL schema (`kairoedge_ojt`)
 - `database/seed.sql` — Initial seed SQL (5 Career Domains, 4 Fee Plans, Site Settings)
-- `code/server/` — Node.js + Express REST API (`PORT=4005`, also serves `code/client/dist` in production)
+- `code/server/` — Node.js + Express REST API (`PORT=5001`, also serves `code/client/dist` in production)
 - `code/client/` — React + TypeScript + Vite frontend
 - `deploy/nginx-ojt.kairoedge.com.conf` — Nginx reverse proxy config for `ojt.kairoedge.com`
 - `deploy/setup-server.sh` — Automated Linux/Ubuntu VPS setup script
@@ -50,7 +50,7 @@ sudo mysql kairoedge_ojt < /var/www/kairoedge-ojt/database/seed.sql
 ### Step 4: Configure `code/server/.env`
 Create `/var/www/kairoedge-ojt/code/server/.env`:
 ```env
-PORT=4005
+PORT=5001
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=kairoedge_ojt
@@ -78,7 +78,7 @@ pm2 save
 ```
 Verify locally on server:
 ```bash
-curl http://127.0.0.1:4005/api/health
+curl http://127.0.0.1:5001/api/health
 # Expected: {"ok":true,"service":"kairoedge-ojt-api","db":"connected"}
 ```
 

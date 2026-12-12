@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5174,
     strictPort: true,
     proxy: {
-      "/api": "http://127.0.0.1:4005"
+      "/api": "http://127.0.0.1:5001"
     }
   }
 });

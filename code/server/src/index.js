@@ -11,7 +11,7 @@ import adminRoutes from "./routes/admin.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 const app = express();
-const PORT = Number(process.env.PORT || 4005);
+const PORT = Number(process.env.PORT || 5001);
 
 app.use(
   cors({

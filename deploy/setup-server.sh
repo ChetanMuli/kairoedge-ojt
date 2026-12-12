@@ -29,7 +29,7 @@ CODE_DIR="${ROOT_DIR}/code"
 DB_DIR="${ROOT_DIR}/database"
 
 cat << ENV_EOF > "${CODE_DIR}/server/.env"
-PORT=4005
+PORT=5001
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=${DB_USER}
@@ -57,4 +57,4 @@ if command -v pm2 &> /dev/null; then
   pm2 save
 fi
 
-echo "=== Setup Complete! Backend serving built frontend at http://127.0.0.1:4005 ==="
+echo "=== Setup Complete! Backend serving built frontend at http://127.0.0.1:5001 ==="
